@@ -22,5 +22,3 @@ We then created a VLAN for our group which is the VLAN170 and attached it to VMN
 # Proxmox
 
 For this part, we go back to https://hyp-01.lab.ephec-ti.be/ in order to start hyps1701 and initialize Proxmox. Here are the configurations we did : 
-
-<img width="715" height="460" alt="Capture d’écran du 2026-10-05 11-39-45" src="https://github.com/user-attachments/assets/63ffdcb7-60db-4a98-a8ca-731ff2eb4819" />
