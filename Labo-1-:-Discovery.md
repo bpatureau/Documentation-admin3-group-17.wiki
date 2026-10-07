@@ -29,3 +29,9 @@ For this part, we go back to https://hyp-01.lab.ephec-ti.be/ in order to start h
 <img width="715" height="460" alt="Capture d’écran du 2026-10-05 11-39-45" src="https://github.com/user-attachments/assets/37df43db-49f9-4732-8958-3183b51033a8" />
 
 the FQDN of this VM is hyps1701.lab.ephec-ti.be. We now can log in the VM with the jumpserver at 172.31.80.17:8006.
+
+Once logged in, we can create a new linux bridge called vmnets to connect our VMs to our VLAN170 and stuVMNet. We then create a ZFS volume in RAID 1 (mirror) with the two available disks, then download the iso for our VM in https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.7.0-amd64-netinst.iso.
+
+Lastly, we deploy our first MV, deb-01 using the acquired iso. After making sure the new MV has access to the internet, the lab is over.
+
+<img width="1187" height="665" alt="Capture d’écran du 2026-10-07 15-06-07" src="https://github.com/user-attachments/assets/e5928663-e42f-4c91-a54e-ed9c8e04691c" />
