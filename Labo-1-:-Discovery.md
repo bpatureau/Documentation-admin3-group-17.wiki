@@ -8,12 +8,15 @@ We logged in to the jumpserver using RDP with our matricule as our username and 
 Through the Proxmox interface, we turn on fwns1701 from the hyp-04 node.
 
 The WAN interface is configure with these settings while the LAN interface stays untouched. : 
+
 <img width="1189" height="661" alt="Capture d’écran du 2026-10-01 08-47-22" src="https://github.com/user-attachments/assets/6189b640-c198-4a78-a8b6-ae71ed479a01" />
 
 We assigned the interface stuWan to WAN, stuMgm to LAN and OPT1 to the last one.
+
 <img width="723" height="384" alt="Capture d’écran du 2026-10-07 14-30-37" src="https://github.com/user-attachments/assets/4929ae6d-3827-4d47-b4a2-df1dfd0d1071" />
 
 After the initialization of PFsense, the rest of the configuration is in the GUI of PFsense now that we have access to it via the jumpserver at 172.31.80.217.
+
 <img width="805" height="602" alt="Capture d’écran du 2026-10-01 09-10-42" src="https://github.com/user-attachments/assets/829d234e-e17b-4567-a7d7-a83c66664108" />
 
 The first steps was to change the names of our interfaces in the name of clarity. We changed LAN to MGM and OPT1 to VMNet.
