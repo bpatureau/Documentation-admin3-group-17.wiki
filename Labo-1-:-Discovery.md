@@ -13,6 +13,14 @@ The WAN interface is configure with these settings while the LAN interface stays
 We assigned the interface stuWan to WAN, stuMgm to LAN and OPT1 to the last one.
 <img width="723" height="384" alt="Capture d’écran du 2026-10-07 14-30-37" src="https://github.com/user-attachments/assets/4929ae6d-3827-4d47-b4a2-df1dfd0d1071" />
 
-After the initialization of PFsense, the rest of the configuration is in the GUI of PFsense now that we have access to it via the jumpserver.
+After the initialization of PFsense, the rest of the configuration is in the GUI of PFsense now that we have access to it via the jumpserver at 172.31.80.217.
 <img width="805" height="602" alt="Capture d’écran du 2026-10-01 09-10-42" src="https://github.com/user-attachments/assets/829d234e-e17b-4567-a7d7-a83c66664108" />
 
+The first steps was to change the names of our interfaces in the name of clarity. We changed LAN to MGM and OPT1 to VMNet.
+We then created a VLAN for our group which is the VLAN170 and attached it to VMNet. The two last steps were to make a rule to allow anything to pass the firewall for now and allow DHCP to function uin our vlan to give IPs to our VMs.
+
+# Proxmox
+
+For this part, we go back to https://hyp-01.lab.ephec-ti.be/ in order to start hyps1701 and initialize Proxmox. Here are the configurations we did : 
+
+<img width="715" height="460" alt="Capture d’écran du 2026-10-05 11-39-45" src="https://github.com/user-attachments/assets/63ffdcb7-60db-4a98-a8ca-731ff2eb4819" />
