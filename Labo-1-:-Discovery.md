@@ -1,3 +1,5 @@
+_By Bastien Patureau and Jiale Wu_
+
 # Initialization
 
 We logged in as stu17 to https://hyp-01.lab.ephec-ti.be/. Currently, we only have access to this address while we are connected on the school's network. We changed the password as demanded.
