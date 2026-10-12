@@ -1,5 +1,20 @@
 _By Bastien Patureau and Jiale Wu_
 
+Final state of the network after this labo : 
+
+<img width="660" height="426" alt="schema-TP1-admin3 drawio" src="https://github.com/user-attachments/assets/b131096e-b3db-4fd7-9adc-df202af31cc0" />
+
+| ID | Name     | Type           | Interface | IP Address           | Mask          | VLAN | Gateway       | DNS           | Network Port       | 
+|----|----------|-----------------|-----------|----------------------|---------------|------|---------------|---------------|------------------------------------|
+| 01 | jmps04   | Jump server     | Unknown   | 193.190.65.82:33894  | Unknown       | /    | Unknown       | Unknown       | Unknown                                               |  
+| 02 | fwns1701 | Firewall        | WAN       | 172.31.90.17         | 255.255.255.0 | /    | 172.31.90.254 | 172.31.90.254 | vtnet0 BC:24:11:8C:C1:F0 |
+| 03 | fwns1701 | Firewall        | MGM       | 172.31.80.217        | 255.255.255.0 | /    | /             | /             | vtnet1 BC:24:11:eC:d8:68 |
+| 04 | fwns1701 | Firewall        | VMNet     | /                    | /             | /    | /             | /             | vtnet2 BC:24:11:90:C2:5E |
+| 05 | fwns1701 | Firewall        | OPT2      | 10.17.0.254          | 255.255.255.0 | 170  | /             | /             |  VLAN 170 on vtnet2            |
+| 06  | hyps1701 | Proxmox Server | net0      | 172.31.80.17         | 255.255.255.0 | /    | 172.31.80.254 | 172.31.80.254 | net0 BC:24:11:66:A2:B3 |
+| 07 | hyps1701 | Proxmox Server  | lan       | /                    | /             | /    | /             | /             | net1 BC:11:40:3D:46    |
+| 08 | deb-01   | Virtual Machine | vmnets.170 | DHCP                | 255.255.255.0 | 170  | 172.31.80.254 | 172.31.80.254 | / |
+
 # Initialization
 
 We logged in as stu17 to https://hyp-01.lab.ephec-ti.be/. Currently, we only have access to this address while we are connected on the school's network. We changed the password as demanded.
