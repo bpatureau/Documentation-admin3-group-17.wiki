@@ -40,7 +40,6 @@ Pour ce TP, de nouvelles interfaces réseaux ont été configurées sur les deux
 1. **Installation de Proxmox sur le second nœud :**
    - Démarrage de la machine virtuelle `hyps1702` depuis la plateforme principale.
    - Configuration de l'IP de management : `172.31.80.117/24`, passerelle `172.31.80.254`, FQDN : `hyps1702.lab.ephec-ti.be`.
-   - Sélection du disque de 8 Go pour le système de base.
 
 2. **Création des Linux Bridges (sur `hyps1701` et `hyps1702`) :**
    - **Bridge `san` :**
@@ -71,16 +70,19 @@ Avant de clusteriser les nœuds, une étape importante consiste à s'assurer de 
    - Aller dans **Datacenter > Cluster > Create Cluster**.
    - Nom du cluster : `cluster-17`.
    - Assigner le réseau de migration/corosync sur le bridge `mig` (`10.250.1.17`).
+<img width="792" height="321" alt="Capture d&#39;écran 2026-11-08 145915" src="https://github.com/user-attachments/assets/6afdbf1d-6f2d-4ee2-9991-b6ab11f463e4" />
 
 2. **Jonction du second nœud (`hyps1702`) :**
    - Récupérer les informations de jonction via **Cluster > Join Information** sur le premier nœud.
    - Sur `hyps1702`, aller dans **Cluster > Join Cluster**, coller l'information et renseigner le mot de passe root.
+
 
 3. **Vérification de l'état du cluster :**
    - Exécution de la commande `pvecm status` sur les deux nœuds pour valider la présence du quorum et la liaison des deux membres.
 
 4. **Optimisation des paramètres de migration :**
    - Dans **Datacenter > Options > Migration Settings**, forcer l'utilisation du réseau dédié `10.250.1.0/24` (`mig`) en mode sécurisé pour éviter de saturer le réseau de management lors des transferts de RAM.
+<img width="767" height="223" alt="Capture d&#39;écran 2026-11-08 150348" src="https://github.com/user-attachments/assets/85312214-62c7-4458-9027-0a0b28fd0279" />
 
 > **Attention critique :** Un cluster Proxmox ne peut pas être facilement supprimé ou renommé. Une erreur à cette étape oblige généralement à réinstaller les nœuds de zéro.
 
@@ -95,6 +97,7 @@ Pour autoriser la migration à chaud des machines virtuelles, le stockage des di
    - **Portal :** `10.250.0.217` (Portail SAN de l'infrastructure).
    - **Target :** Sélectionner la cible iSCSI dédiée au groupe 17.
    - **Nodes :** All (Sans restriction).
+<img width="610" height="293" alt="Capture d&#39;écran 2026-11-08 150620" src="https://github.com/user-attachments/assets/ed9a7fa0-f1d0-4821-a495-763d1705774c" />
 
 2. **Vérification bas-niveau du LUN iSCSI :**
    - Utilisation de la commande :
