@@ -1,7 +1,7 @@
-# Labo 2 : Clustering et SAN iSCSI (Proxmox VE)
+# Labo 2 : Cluster et Proxmox
 
 **Auteurs :** Bastien Patureau et Jiale Wu
-
+**éditer :** 08/11/2026
 ---
 
 ## Introduction et Objectifs
