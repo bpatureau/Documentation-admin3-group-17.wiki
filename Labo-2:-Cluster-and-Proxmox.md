@@ -116,15 +116,3 @@ Pour autoriser la migration à chaud des machines virtuelles, le stockage des di
    - **Nodes :** All.
 
 ---
-
-## 3. Validation et Tests (Live Migration)
-
-1. **Préparation de la migration :**
-   - Vérification préalable des disques et de la configuration des machines virtuelles (par exemple `deb-01`) pour s'assurer qu'elles reposent bien sur le stockage partagé LVM accessible par les deux nœuds.
-
-2. **Migration à chaud d'une VM :**
-   - Faire un clic droit sur la VM > **Migrer**.
-   - Sélectionner le nœud de destination `hyps1702` et lancer l'opération.
-
-3. **Vérification de la connectivité :**
-   - Durant la migration, un test de ping en continu vers la machine virtuelle (`10.17.0.X`) ne montre aucune perte de paquets, validant le bon fonctionnement du réseau de migration (`mig`) et du stockage SAN iSCSI avec Jumbo Frames (`san` MTU 9000).
