@@ -84,8 +84,6 @@ Avant de clusteriser les nœuds, une étape importante consiste à s'assurer de 
    - Dans **Datacenter > Options > Migration Settings**, forcer l'utilisation du réseau dédié `10.250.1.0/24` (`mig`) en mode sécurisé pour éviter de saturer le réseau de management lors des transferts de RAM.
 <img width="767" height="223" alt="Capture d&#39;écran 2026-11-08 150348" src="https://github.com/user-attachments/assets/85312214-62c7-4458-9027-0a0b28fd0279" />
 
-> **Attention critique :** Un cluster Proxmox ne peut pas être facilement supprimé ou renommé. Une erreur à cette étape oblige généralement à réinstaller les nœuds de zéro.
-
 ---
 
 ### 2.4 Étape 4 : Configuration du SAN iSCSI et Stockage Partagé LVM
