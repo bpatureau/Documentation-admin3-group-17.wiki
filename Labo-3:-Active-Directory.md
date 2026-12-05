@@ -186,26 +186,6 @@ Depuis la console **Group Policy Management (`gpmc.msc`)**, mise en place de tro
 
 ---
 
-## 3. Questions Théoriques
-
-### 1. Que signifie l'acronyme « FSMO » dans ce cours ? Expliquez brièvement le concept associé.
-
-**FSMO** signifie **Flexible Single Master Operations** (parfois appelé *Operations Master*). Dans Active Directory, la majorité des réplications entre contrôleurs de domaine fonctionnent en mode multi-maître (chaque DC peut accepter des modifications). Cependant, certaines opérations critiques doivent rester coordonnées de manière unique afin d'éviter les conflits et incohérences : elles sont confiées à des rôles FSMO précis. On distingue deux rôles au niveau de la forêt (**Schema Master** et **Domain Naming Master**) et trois rôles au niveau de chaque domaine (**PDC Emulator**, **RID Master** et **Infrastructure Master**). Par défaut, le premier contrôleur de domaine promu (`serv-01`) détient l'ensemble des cinq rôles FSMO.
-
-### 2. Qu'est-ce qu'une GPO ? À quoi sert-elle ?
-
-Une **GPO** (**Group Policy Object**, ou *objet de stratégie de groupe*) est un ensemble de paramètres de configuration (ordinateur et/ou utilisateur) stocké dans Active Directory et lié à un site, un domaine ou une Unité Organisationnelle (OU). Elle permet d'administrer de manière centralisée et automatisée l'environnement des machines et des comptes du domaine (sécurité, pare-feu, bureau à distance, synchronisation horaire, restrictions ou déploiement de paramètres) sans avoir à configurer chaque poste manuellement.
-
-### 3. Dans les groupes d'utilisateurs, quelle est la différence entre un groupe de sécurité et un groupe de distribution ? Quelles sont les portées possibles d'un groupe de sécurité et que signifie chacune d'elles ?
-
-- **Groupe de sécurité (*Security*) vs Groupe de distribution (*Distribution*) :** Un **groupe de sécurité** possède un SID (*Security Identifier*) et sert principalement à attribuer des permissions d'accès aux ressources (dossiers partagés, imprimantes, objets AD) ainsi qu'à cibler des GPO ; il peut également être utilisé pour l'envoi de courriels si la messagerie le gère. Un **groupe de distribution** est destiné uniquement aux listes de diffusion/messagerie et ne sert pas à contrôler l'accès aux ressources système via des permissions de sécurité.
-- **Portées d'un groupe de sécurité :**
-  - **Global :** peut contenir des comptes et groupes globaux provenant du **même domaine**, et peut être utilisé (et accordé des droits) dans **tous les domaines** de la forêt.
-  - **Domain Local :** peut contenir des comptes, groupes globaux, groupes universels et d'autres groupes locaux de domaine de **n'importe quel domaine** de la forêt (ainsi que des comptes de domaines approuvés), mais ses permissions sont limitées aux ressources du **même domaine**.
-  - **Universal :** peut contenir des utilisateurs et groupes de **n'importe quel domaine** de la forêt et accorder des droits dans **toute la forêt** ; il est particulièrement utile dans les environnements multi-domaines et répliqué dans le *Global Catalog*.
-
----
-
-## 4. Conclusion
+## 3. Conclusion
 
 Ce troisième laboratoire a permis de mettre en place une infrastructure Active Directory fonctionnelle pour le groupe 17 autour du domaine `ephec-ti-17.lab`. Après l'adaptation du stockage sur Proxmox et la séparation réseau des sous-réseaux côté pfSense (`fwns1701`), `serv-01` a été déployé et promu contrôleur de domaine avec les services AD DS, DNS et DHCP opérationnels et validés par `dcdiag`. L'arborescence ADUC (`users_vm`, `groups_vm`, `computer_vm`), le compte utilisateur, le groupe `students` ainsi que les stratégies de groupe (NTP, complexité des mots de passe et accès RDP via `GPO-RDP`) ont été configurés pour encadrer l'intégration et l'administration du poste client (`client-01`) dans le domaine.
