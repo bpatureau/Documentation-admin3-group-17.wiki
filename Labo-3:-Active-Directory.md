@@ -79,6 +79,7 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - Démarrage sur le média d'installation (`ide2`), choix de l'édition **Windows Server 2025 Standard (Desktop Experience)** (interface graphique complète), partitionnement du disque virtuel, puis définition du mot de passe administrateur local.
 
 *\[Insérer capture d'écran de la configuration matérielle de `serv-01`\]*
+<img width="1012" height="636" alt="Capture d&#39;écran 2026-11-24 212123" src="https://github.com/user-attachments/assets/3370e1e6-496f-43c2-b4a9-6bd025941b55" />
 
 **Figure 3 :** *Configuration matérielle de la VM `serv-01` sur `hyps1702`.*
 
@@ -150,6 +151,7 @@ Sur la seconde machine virtuelle Windows Server 2025 (`client-01`) :
 4. **Validation :** Ouverture de session sur le poste client avec le compte utilisateur du domaine membre de `students`.
 
 *\[Insérer capture d'écran de la session ouverte ou de l'objet déplacé dans l'OU `Computers`\]*
+<img width="1271" height="798" alt="Capture d&#39;écran 2026-12-05 010604" src="https://github.com/user-attachments/assets/43dce42a-d5ed-4ec0-92a2-4d71e1ad08ff" />
 
 **Figure 7 :** *Poste client intégré au domaine `ephec-ti-17.lab` et déplacé dans l'OU `Computers`.*
 
@@ -181,6 +183,7 @@ Depuis la console **Group Policy Management (`gpmc.msc`)**, mise en place de tro
    ```
 
 *\[Insérer capture d'écran de la console GPMC ou du résultat `gpresult /r`\]*
+<img width="980" height="552" alt="Capture d&#39;écran 2026-12-05 015015" src="https://github.com/user-attachments/assets/5cb3cecb-4892-48b0-aa17-899d1f5b3c0c" />
 
 **Figure 8 :** *Vérification de l'application des GPO sur le poste client.*
 
