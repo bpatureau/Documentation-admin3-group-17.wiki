@@ -28,10 +28,6 @@ Pour répondre à l'exigence de séparation des machines virtuelles en deux sous
 | **03** | `serv-01` | Contrôleur de Domaine | `hyps1702` | `net0` (`vmNet`) | `10.17.0.253` / `/24` *(ou masque du sous-réseau serveur)* | 170 | `10.17.0.254` | `127.0.0.1` *(et `10.17.0.253`)* |
 | **04** | `client-01` | Poste Client | `hyps1702` *(ou `hyps1701`)* | `net0` (`vmNet`) | IP du sous-réseau client (DHCP ou statique) | VLAN client (distinct de 170) | Passerelle du sous-réseau client | `10.17.0.253` |
 
-*\[Insérer le schéma réseau mis à jour ici\]*
-
-**Figure 1 :** *Architecture réseau et découpage en sous-réseaux pour le Labo 3.*
-
 ---
 
 ## 2. Procédures de Réalisation
@@ -56,8 +52,8 @@ Afin de libérer de l'espace disque local et structurer correctement le stockage
    - Déclaration du Directory au niveau **Datacenter > Storage > Add > Directory** avec activation du contenu **ISO image** (et **Disk image** pour le stockage des disques des VM).
 
 *\[Insérer capture d'écran du stockage Directory au niveau Datacenter\]*
-
-**Figure 2 :** *Configuration du stockage Directory partagé pour les images ISO.*
+<img width="1607" height="513" alt="Capture d&#39;écran 2026-11-24 203816" src="https://github.com/user-attachments/assets/27c9b96e-f995-4c76-bfbc-6ed74a4fb406" />
+<img width="1610" height="671" alt="Capture d&#39;écran 2026-11-24 204031" src="https://github.com/user-attachments/assets/b80787d6-afcf-40e2-80b0-30122a45db07" />
 
 ---
 
@@ -79,9 +75,9 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - Démarrage sur le média d'installation (`ide2`), choix de l'édition **Windows Server 2025 Standard (Desktop Experience)** (interface graphique complète), partitionnement du disque virtuel, puis définition du mot de passe administrateur local.
 
 *\[Insérer capture d'écran de la configuration matérielle de `serv-01`\]*
-<img width="1012" height="636" alt="Capture d&#39;écran 2026-11-24 212123" src="https://github.com/user-attachments/assets/3370e1e6-496f-43c2-b4a9-6bd025941b55" />
+<img width="562" height="452" alt="Capture d&#39;écran 2026-11-24 205146" src="https://github.com/user-attachments/assets/6d2af90c-c072-42ad-a829-06a396440966" />
+<img width="1012" height="636" alt="Capture d&#39;écran 2026-11-24 212123" src="https://github.com/user-attachments/assets/69548d01-f88b-4d3e-ab5d-7dc5014d0928" />
 
-**Figure 3 :** *Configuration matérielle de la VM `serv-01` sur `hyps1702`.*
 
 ---
 
@@ -105,8 +101,10 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - Activation des options **DNS Server** et **Global Catalog (GC)**, définition du mot de passe **DSRM** (*Directory Services Restore Mode*), puis redémarrage automatique du serveur.
 
 *\[Insérer capture d'écran de l'assistant de promotion ou de Server Manager après promotion\]*
+<img width="1536" height="831" alt="Capture d&#39;écran 2026-12-05 010455" src="https://github.com/user-attachments/assets/e055b033-9de4-455c-8afe-985afa650562" />
+<img width="1271" height="798" alt="Capture d&#39;écran 2026-12-05 010604" src="https://github.com/user-attachments/assets/82b63440-b9c7-4b67-94a0-499cc90428ee" />
+<img width="1266" height="791" alt="Capture d&#39;écran 2026-12-05 010617" src="https://github.com/user-attachments/assets/5bce4d6a-73c3-4114-b8ae-ce8b10a7ce03" />
 
-**Figure 4 :** *Promotion du serveur en Contrôleur de Domaine pour le domaine `ephec-ti-17.lab`.*
 
 4. **Vérification de l'installation (`dcdiag`) :**
    - Exécution des commandes de diagnostic dans l'invite de commandes :
@@ -117,8 +115,7 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - `dcdiag` analyse l'état de santé global du contrôleur de domaine (réplication, connectivité, services annuaire), tandis que `dcdiag /test:DNS` vérifie spécifiquement la résolution DNS, les enregistrements et la santé du service DNS associé à AD. Les tests s'exécutent avec succès sur `serv-01` après promotion et configuration DNS.
 
 *\[Insérer capture d'écran du résultat des commandes `dcdiag`\]*
-
-**Figure 5 :** *Résultats des tests de diagnostic Active Directory et DNS.*
+<img width="1271" height="796" alt="Capture d&#39;écran 2026-12-05 011530" src="https://github.com/user-attachments/assets/4bfbb83d-d647-4376-a302-cdd8f1ff6c10" />
 
 ---
 
@@ -136,8 +133,8 @@ Depuis **Server Manager > Tools > Active Directory Users and Computers**, struct
    - Ajout du compte utilisateur créé au groupe `students`.
 
 *\[Insérer capture d'écran de l'arborescence ADUC\]*
+<img width="165" height="92" alt="Capture d&#39;écran 2026-12-05 013320" src="https://github.com/user-attachments/assets/352d181a-b545-4308-bc4d-2ac53921921a" />
 
-**Figure 6 :** *Structure des OU, utilisateur et groupe `students` dans la console ADUC.*
 
 ---
 
@@ -151,9 +148,6 @@ Sur la seconde machine virtuelle Windows Server 2025 (`client-01`) :
 4. **Validation :** Ouverture de session sur le poste client avec le compte utilisateur du domaine membre de `students`.
 
 *\[Insérer capture d'écran de la session ouverte ou de l'objet déplacé dans l'OU `Computers`\]*
-<img width="1271" height="798" alt="Capture d&#39;écran 2026-12-05 010604" src="https://github.com/user-attachments/assets/43dce42a-d5ed-4ec0-92a2-4d71e1ad08ff" />
-
-**Figure 7 :** *Poste client intégré au domaine `ephec-ti-17.lab` et déplacé dans l'OU `Computers`.*
 
 ---
 
@@ -184,8 +178,6 @@ Depuis la console **Group Policy Management (`gpmc.msc`)**, mise en place de tro
 
 *\[Insérer capture d'écran de la console GPMC ou du résultat `gpresult /r`\]*
 <img width="980" height="552" alt="Capture d&#39;écran 2026-12-05 015015" src="https://github.com/user-attachments/assets/5cb3cecb-4892-48b0-aa17-899d1f5b3c0c" />
-
-**Figure 8 :** *Vérification de l'application des GPO sur le poste client.*
 
 ---
 
