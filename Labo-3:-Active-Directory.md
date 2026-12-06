@@ -51,7 +51,6 @@ Afin de libérer de l'espace disque local et structurer correctement le stockage
    - Création et préparation des répertoires de stockage sur les hyperviseurs (`hyps1701` et `hyps1702`), incluant un stockage répertoire (`dir`) pour héberger l'image ISO Windows Server 2025 et un stockage dédié aux disques virtuels (`vmDisks`).
    - Déclaration du Directory au niveau **Datacenter > Storage > Add > Directory** avec activation du contenu **ISO image** (et **Disk image** pour le stockage des disques des VM).
 
-*\[Insérer capture d'écran du stockage Directory au niveau Datacenter\]*
 <img width="1607" height="513" alt="Capture d&#39;écran 2026-11-24 203816" src="https://github.com/user-attachments/assets/27c9b96e-f995-4c76-bfbc-6ed74a4fb406" />
 <img width="1610" height="671" alt="Capture d&#39;écran 2026-11-24 204031" src="https://github.com/user-attachments/assets/b80787d6-afcf-40e2-80b0-30122a45db07" />
 
@@ -74,7 +73,6 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - Sélection de l'image ISO Windows Server 2025 (`SERVER_EVAL_x64FRE_en-us.iso`) depuis le stockage `dir` dans l'assistant de création de VM, avec **Type : Microsoft Windows** et **Version : 11/2022/2025**.
    - Démarrage sur le média d'installation (`ide2`), choix de l'édition **Windows Server 2025 Standard (Desktop Experience)** (interface graphique complète), partitionnement du disque virtuel, puis définition du mot de passe administrateur local.
 
-*\[Insérer capture d'écran de la configuration matérielle de `serv-01`\]*
 <img width="562" height="452" alt="Capture d&#39;écran 2026-11-24 205146" src="https://github.com/user-attachments/assets/6d2af90c-c072-42ad-a829-06a396440966" />
 <img width="1012" height="636" alt="Capture d&#39;écran 2026-11-24 212123" src="https://github.com/user-attachments/assets/69548d01-f88b-4d3e-ab5d-7dc5014d0928" />
 
@@ -100,7 +98,6 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
    - Niveau fonctionnel de la forêt et du domaine : **Windows Server 2025** (ou niveau par défaut proposé).
    - Activation des options **DNS Server** et **Global Catalog (GC)**, définition du mot de passe **DSRM** (*Directory Services Restore Mode*), puis redémarrage automatique du serveur.
 
-*\[Insérer capture d'écran de l'assistant de promotion ou de Server Manager après promotion\]*
 <img width="1536" height="831" alt="Capture d&#39;écran 2026-12-05 010455" src="https://github.com/user-attachments/assets/e055b033-9de4-455c-8afe-985afa650562" />
 <img width="1271" height="798" alt="Capture d&#39;écran 2026-12-05 010604" src="https://github.com/user-attachments/assets/82b63440-b9c7-4b67-94a0-499cc90428ee" />
 <img width="1266" height="791" alt="Capture d&#39;écran 2026-12-05 010617" src="https://github.com/user-attachments/assets/5bce4d6a-73c3-4114-b8ae-ce8b10a7ce03" />
@@ -114,7 +111,6 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
      ```
    - `dcdiag` analyse l'état de santé global du contrôleur de domaine (réplication, connectivité, services annuaire), tandis que `dcdiag /test:DNS` vérifie spécifiquement la résolution DNS, les enregistrements et la santé du service DNS associé à AD. Les tests s'exécutent avec succès sur `serv-01` après promotion et configuration DNS.
 
-*\[Insérer capture d'écran du résultat des commandes `dcdiag`\]*
 <img width="1271" height="796" alt="Capture d&#39;écran 2026-12-05 011530" src="https://github.com/user-attachments/assets/4bfbb83d-d647-4376-a302-cdd8f1ff6c10" />
 
 ---
@@ -132,7 +128,6 @@ Depuis **Server Manager > Tools > Active Directory Users and Computers**, struct
    - Création du groupe **`students`** dans l'OU **`groups_vm`** (`Groups`) avec comme paramètres : **Portée : Global** et **Type : Security**.
    - Ajout du compte utilisateur créé au groupe `students`.
 
-*\[Insérer capture d'écran de l'arborescence ADUC\]*
 <img width="165" height="92" alt="Capture d&#39;écran 2026-12-05 013320" src="https://github.com/user-attachments/assets/352d181a-b545-4308-bc4d-2ac53921921a" />
 
 
@@ -147,7 +142,6 @@ Sur la seconde machine virtuelle Windows Server 2025 (`client-01`) :
 3. **Organisation dans ADUC :** Depuis `serv-01` dans la console ADUC, déplacement de l'objet ordinateur de `client-01` depuis le conteneur par défaut `Computers` vers l'OU dédiée **`computer_vm`** (`Computers`).
 4. **Validation :** Ouverture de session sur le poste client avec le compte utilisateur du domaine membre de `students`.
 
-*\[Insérer capture d'écran de la session ouverte ou de l'objet déplacé dans l'OU `Computers`\]*
 
 ---
 
@@ -176,11 +170,29 @@ Depuis la console **Group Policy Management (`gpmc.msc`)**, mise en place de tro
    gpresult /r
    ```
 
-*\[Insérer capture d'écran de la console GPMC ou du résultat `gpresult /r`\]*
 <img width="980" height="552" alt="Capture d&#39;écran 2026-12-05 015015" src="https://github.com/user-attachments/assets/5cb3cecb-4892-48b0-aa17-899d1f5b3c0c" />
 
 ---
+## 3. Questions de Fin de Laboratoire
 
-## 3. Conclusion
+1. **Que signifie l'acronyme « FSMO » dans ce cours et quel est le concept associé ?**
+   - **FSMO** signifie **Flexible Single Master Operations** (parfois appelé *Operations Master roles*).
+   - Active Directory fonctionne généralement selon un modèle multi-maître (tout contrôleur de domaine peut recevoir et répliquer des modifications), mais certaines opérations critiques nécessitent un seul maître à la fois pour éviter les conflits ou incohérences : ce sont les **5 rôles FSMO** (2 au niveau de la forêt : *Schema Master* et *Domain Naming Master* ; 3 au niveau du domaine : *PDC Emulator*, *RID Master* et *Infrastructure Master*).
+
+2. **Qu'est-ce qu'une GPO et à quoi sert-elle ?**
+   - Une **GPO** (*Group Policy Object*) est un ensemble de paramètres de configuration (sécurité, registre, scripts, installation logicielle, restrictions système, paramètres réseau/NTP/RDP) géré de manière centralisée dans Active Directory.
+   - Elle sert à appliquer et faire respecter automatiquement des règles homogènes sur un ensemble d'utilisateurs et d'ordinateurs liés à un site, un domaine ou une unité organisationnelle (OU), sans devoir configurer chaque machine manuellement.
+
+3. **Quelle est la différence entre un Security Group et un Distribution Group, et quelles sont les portées (scopes) d'un groupe de sécurité ?**
+   - **Security Group (Groupe de sécurité) :** sert à attribuer des autorisations d'accès à des ressources (dossiers partagés, imprimantes, objets AD) et à cibler l'application de stratégies/droits ; il peut aussi être utilisé pour la diffusion d'e-mails si le système de messagerie le prend en charge.
+   - **Distribution Group (Groupe de distribution) :** sert uniquement à regrouper des destinataires pour des listes de diffusion (e-mails) ; il n'a pas de SID de sécurité exploitable pour contrôler l'accès aux ressources système/fichiers.
+   - **Portées (scopes) d'un Security Group :**
+     - **Domain Local :** les membres peuvent venir de n'importe quel domaine de la forêt (ou même d'un domaine approuvé), mais les droits/permissions accordés au groupe ne s'appliquent qu'aux ressources situées **dans le même domaine** que le groupe.
+     - **Global :** regroupe des objets provenant **uniquement du même domaine** que le groupe, mais peut être utilisé pour accorder des droits sur des ressources situées dans **n'importe quel domaine** de la forêt ou des domaines approuvés.
+     - **Universal :** peut contenir des membres de **n'importe quel domaine** de la forêt et attribuer des permissions sur des ressources de **n'importe quel domaine** de la forêt (nécessite une forêt en mode natif / fonctionnel adapté et réplique ses appartenances dans le Global Catalog).
+
+---
+
+## 4. Conclusion
 
 Ce troisième laboratoire a permis de mettre en place une infrastructure Active Directory fonctionnelle pour le groupe 17 autour du domaine `ephec-ti-17.lab`. Après l'adaptation du stockage sur Proxmox et la séparation réseau des sous-réseaux côté pfSense (`fwns1701`), `serv-01` a été déployé et promu contrôleur de domaine avec les services AD DS, DNS et DHCP opérationnels et validés par `dcdiag`. L'arborescence ADUC (`users_vm`, `groups_vm`, `computer_vm`), le compte utilisateur, le groupe `students` ainsi que les stratégies de groupe (NTP, complexité des mots de passe et accès RDP via `GPO-RDP`) ont été configurés pour encadrer l'intégration et l'administration du poste client (`client-01`) dans le domaine.
