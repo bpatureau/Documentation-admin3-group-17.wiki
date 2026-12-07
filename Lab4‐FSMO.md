@@ -142,3 +142,5 @@ Le rôle **Infrastructure Master** est chargé de mettre à jour les référence
 *(Insérer ici la capture d'écran finale de `netdom query fsmo`)*
 
 ---
+
+_By Bastien Patureau and Jiale Wu_
