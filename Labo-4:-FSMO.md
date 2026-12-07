@@ -138,7 +138,7 @@ Le rôle **Infrastructure Master** est chargé de mettre à jour les référence
    - Lorsque `serv-01` est en ligne, la réplication s'effectue normalement (`Last attempt was successful`).
    - Une fois `serv-01` arrêté sur Proxmox, les déplacements locaux restent fonctionnels sur `vm-03`, mais `repadmin /replsummary` signale à nouveau l'erreur `58 - serv-01.ephec-ti-17.lab`, empêchant la mise à jour inter-domaines des références d'objets tant que le détenteur du rôle est indisponible.
 
-<img width="495" height="176" alt="Capture d&#39;écran 2026-12-06 171945" src="https://github.com/user-attachments/assets/daaaff74-6d20-4458-a7b4-c96bda3d8738" />
+<img width="1073" height="151" alt="Capture d&#39;écran 2026-12-06 171318" src="https://github.com/user-attachments/assets/8ad31f3b-c9a1-4552-bbfe-e4e9c90bc6dc" />
 <img width="1410" height="601" alt="Capture d&#39;écran 2026-12-06 171821" src="https://github.com/user-attachments/assets/d860ec15-2edb-43ba-8624-856b5732af14" />
 
 ---
