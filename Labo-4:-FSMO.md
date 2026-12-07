@@ -7,7 +7,7 @@
 
 ## Introduction et Objectifs
 
-Dans le cadre de ce quatrième laboratoire, l'objectif est d'analyser le fonctionnement et la criticité des cinq rôles FSMO (*Flexible Single Master Operations*) au sein d'une forêt Active Directory multi-domaines (`ephec-ti-17.lab` et le domaine enfant `sub.ephec-ti-17.lab`) :
+Dans le cadre de ce quatrième laboratoire, l'objectif est d'analyser le fonctionnement et les critères des cinq rôles FSMO (*Flexible Single Master Operations*) au sein d'une forêt Active Directory multi-domaines (`ephec-ti-17.lab` et le domaine enfant `sub.ephec-ti-17.lab`) :
 
 - Identification et localisation des 5 détenteurs de rôles FSMO via `netdom query fsmo`.
 - Simulation de pannes contrôlées (arrêt de contrôleurs de domaine sur Proxmox) pour observer l'impact réel de l'indisponibilité de chaque rôle sur les opérations du domaine et de la forêt.
