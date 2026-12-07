@@ -155,6 +155,5 @@ Le rôle **Infrastructure Master** est chargé de mettre à jour les référence
 | **RID pool manager** | Domaine (`sub.ephec-ti-17.lab`) | `vm-03.sub.ephec-ti-17.lab` |
 | **Infrastructure master** | Domaine (`sub.ephec-ti-17.lab`) | `vm-03.sub.ephec-ti-17.lab` |
 
-*(Insérer ici la capture d'écran finale de `netdom query fsmo`)*
-
+<img width="495" height="176" alt="Capture d&#39;écran 2026-12-06 171945" src="https://github.com/user-attachments/assets/6c256c82-8560-4e3a-b3e1-2972f184730a" />
 ---
