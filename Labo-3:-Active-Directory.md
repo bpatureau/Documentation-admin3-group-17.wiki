@@ -34,7 +34,7 @@ Pour répondre à l'exigence de séparation des machines virtuelles en deux sous
 
 ### 2.1 Étape 1 : Modification du Stockage (Prérequis Proxmox)
 
-Afin de libérer de l'espace disque local et structurer correctement le stockage des images ISO ainsi que des disques virtuels des machines virtuelles (via le stockage répertoire `dir` pour les ISO et `vmDisks` pour les disques virtuels, tout en surveillant l'espace disponible sur `local` et `directory`) :
+Afin de libérer de l'espace disque local et structurer correctement le stockage des images ISO ainsi que des disques virtuels des machines virtuelles (via le stockage répertoire `dir` pour les ISO et `vmDisks` pour les disques virtuels :
 
 1. **Suppression du stockage ZFS existant (`hyps1701` et `hyps1702`) :**
    - Vérification des pools et disques présents sur l'hôte Proxmox, destruction du pool ZFS inutilisé et nettoyage des signatures/partitions des disques libérés afin de les réaffecter proprement.
@@ -58,13 +58,13 @@ Afin de libérer de l'espace disque local et structurer correctement le stockage
 
 ### 2.2 Étape 2 : Déploiement des Machines Virtuelles Windows Server 2025
 
-Deux machines virtuelles ont été déployées avec une limite de **50 Go maximum** par disque virtuel, en configurant la carte réseau sur `vmNet` (modèle `e1000`), le type de machine `q35` et le BIOS `OVMF (UEFI)` :
+Deux machines virtuelles ont été déployées avec une limite de **50 Go maximum** (ici on utilise 32Go pour les deux VMs)par disque virtuel, en configurant la carte réseau sur `vmNet` (modèle `e1000`), le type de machine `q35` et le BIOS `OVMF (UEFI)` :
 
 | Paramètre | VM Serveur (`serv-01`) | VM Client (`client-01`) |
 | :--- | :--- | :--- |
 | **Nœud Proxmox** | `hyps1702` | `hyps1702` *(ou `hyps1701`)* |
-| **Mémoire vive (RAM)** | 16 Gio *(12 Gio / 16 Gio selon allocation)* | 4 Gio à 16 Gio selon disponibilité |
-| **Disque dur** | 32 Go (sur `vmDisks`, `ide0`) | 32 Go max. 50 Go (sur `vmDisks`) |
+| **Mémoire vive (RAM)** | 16 Gio *(12 Gio / 16 Gio selon allocation)* | 4 Gio à 16 Gio selon disponibilité (au final l'utilisation se balance entre 4GIO et 6GIO car les ressources sont limités dans l'hyps02 et pour éviter le crash des VMs, on a du descendre la ressource utilisé par VM)|
+| **Disque dur** | 32 Go (sur `vmDisks`, `ide0`) | 32 Go  et max. 50 Go (sur `vmDisks`) |
 | **Contrôleur / Pilotes** | Type `q35`, BIOS `OVMF (UEFI)`, lecteur CD/DVD `ide2` | Type `q35`, BIOS `OVMF (UEFI)`, lecteur CD/DVD `ide2` |
 | **Carte réseau** | `vmNet` (`e1000`, VLAN 170) | `vmNet` (`e1000`, VLAN client distinct de 170) |
 | **Édition OS** | Windows Server 2025 Standard (Desktop Experience) | Windows Server 2025 Standard (Desktop Experience) |
@@ -75,7 +75,7 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
 
 <img width="562" height="452" alt="Capture d&#39;écran 2026-11-24 205146" src="https://github.com/user-attachments/assets/6d2af90c-c072-42ad-a829-06a396440966" />
 <img width="1012" height="636" alt="Capture d&#39;écran 2026-11-24 212123" src="https://github.com/user-attachments/assets/69548d01-f88b-4d3e-ab5d-7dc5014d0928" />
-
+(remarque à ajouté des images plus précis par rapport au sujet noté ci-dessus)
 
 ---
 
@@ -120,8 +120,8 @@ Deux machines virtuelles ont été déployées avec une limite de **50 Go maximu
 Depuis **Server Manager > Tools > Active Directory Users and Computers**, structuration de l'annuaire :
 
 1. **Création des Unités Organisationnelles (OU) :**
-   - Les dossiers `Users` et `Computers` créés par défaut lors de l'installation d'Active Directory sont des **conteneurs** et non des unités d'organisation : on ne peut pas leur lier directement des GPO. Créer des OU dédiées à la racine de `ephec-ti-17.lab` permet d'organiser proprement les objets et d'appliquer des stratégies ciblées (notamment sur les postes clients).
-   - Création des trois OU à la racine de `ephec-ti-17.lab` : `users_vm` (`users`), `groups_vm` (`Groups`) et `computer_vm` (`Computers`).
+   - Les dossiers `Users` et `Computers` créés par défaut lors de l'installation d'Active Directory sont des **conteneurs** et non des unités d'organisation : on ne peut pas leur lier directement des GPO. Créer des OU dédiées à la racine de `ephec-ti-17.lab` permet d'organiser proprement les objets et d'appliquer des stratégies ciblées (notamment sur les postes clients,).
+   - Création des trois OU à la racine de `ephec-ti-17.lab` : `users_vm` (`users`), `groups_vm` (`Groups`) et `computer_vm` (`Computers`) (un changement de nom a été obligé car le user a déjà été pris, ceux qui cause un conflit lors de la création).
 
 2. **Création des comptes et groupes :**
    - Création d'un compte utilisateur dans l'OU **`users_vm`** (`users`), avec mot de passe conforme à la politique du domaine.
@@ -129,6 +129,7 @@ Depuis **Server Manager > Tools > Active Directory Users and Computers**, struct
    - Ajout du compte utilisateur créé au groupe `students`.
 
 <img width="165" height="92" alt="Capture d&#39;écran 2026-12-05 013320" src="https://github.com/user-attachments/assets/352d181a-b545-4308-bc4d-2ac53921921a" />
+<img width="727" height="372" alt="Capture d&#39;écran 2026-12-05 013221" src="https://github.com/user-attachments/assets/93efdc91-1b61-4db6-9e46-4bc5e65f8038" />
 
 
 ---
@@ -142,6 +143,12 @@ Sur la seconde machine virtuelle Windows Server 2025 (`client-01`) :
 3. **Organisation dans ADUC :** Depuis `serv-01` dans la console ADUC, déplacement de l'objet ordinateur de `client-01` depuis le conteneur par défaut `Computers` vers l'OU dédiée **`computer_vm`** (`Computers`).
 4. **Validation :** Ouverture de session sur le poste client avec le compte utilisateur du domaine membre de `students`.
 
+<img width="997" height="636" alt="Capture d&#39;écran 2026-12-06 001350" src="https://github.com/user-attachments/assets/5ab5b5f9-31ae-4fdc-8b8a-9843ef3cc5c3" />
+<img width="523" height="607" alt="Capture d&#39;écran 2026-12-06 002902" src="https://github.com/user-attachments/assets/74b16d78-b0ce-414c-8fd2-b3bd21c838e4" />
+<img width="1731" height="865" alt="Capture d&#39;écran 2026-12-06 004628" src="https://github.com/user-attachments/assets/dfdbc99c-4f34-46d1-9581-fe959c4fda60" />
+<img width="650" height="346" alt="Capture d&#39;écran 2026-12-06 130133" src="https://github.com/user-attachments/assets/21067653-d880-44ef-835e-b63598d249a8" />
+<img width="671" height="636" alt="Capture d&#39;écran 2026-12-06 130143" src="https://github.com/user-attachments/assets/46adf62b-9c14-432a-ad4a-96c417842b31" />
+<img width="1277" height="790" alt="Capture d&#39;écran 2026-12-06 132733" src="https://github.com/user-attachments/assets/f311d9a5-5af6-433b-9f9a-12cebbfc5f0c" />
 
 ---
 
