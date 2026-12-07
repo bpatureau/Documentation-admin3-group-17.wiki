@@ -14,6 +14,8 @@ Dans le cadre de ce quatrième laboratoire, l'objectif est d'analyser le fonctio
 - Manipulation de transfert et de saisie forcée (*Seize*) d'un rôle FSMO suite à la perte d'un contrôleur.
 - Diagnostic de l'état de réplication Active Directory à l'aide de `repadmin`.
 
+<img width="532" height="211" alt="Capture d&#39;écran 2026-12-06 155801" src="https://github.com/user-attachments/assets/7c1d1757-0f3e-4ba7-83e7-d0bd1566359a" />
+
 ---
 
 ## 1. Architecture et Topologie de la Forêt (Lab 4)
@@ -43,7 +45,15 @@ Le rôle **Schema Master** contrôle toutes les modifications apportées au sch�
 3. **Observation :**
    - Les opérations sur le schéma sont bloquées tant que le contrôleur détenant le *Schema Master* est hors ligne, confirmant qu'aucune modification de structure AD ne peut être validée sans lui.
 
-*(Insérer ici la capture d'écran ADSI Edit / Schema Master)*
+(Situation quand  `serv-01` est toujours en fonctionnement)
+<img width="617" height="615" alt="Capture d&#39;écran 2026-12-06 144423" src="https://github.com/user-attachments/assets/9304a7bb-cf19-40cc-8051-30839837a9bc" />
+<img width="478" height="312" alt="Capture d&#39;écran 2026-12-06 153541" src="https://github.com/user-attachments/assets/c84da1f5-41d2-40c4-b357-afadb9e26387" />
+(Situation après que la racine `serv-01` s'est éteint)
+<img width="1131" height="535" alt="Capture d&#39;écran 2026-12-06 153716" src="https://github.com/user-attachments/assets/1ba9fca0-dbb1-4aba-8db3-d4aadde45ef0" />
+
+<img width="1112" height="620" alt="Capture d&#39;écran 2026-12-06 155728" src="https://github.com/user-attachments/assets/7bb1d5da-8b67-4d99-b1e8-3e86997bf4e1" />
+<img width="532" height="211" alt="Capture d&#39;écran 2026-12-06 155801" src="https://github.com/user-attachments/assets/7c1de33b-a4d6-4e95-a664-28c499c4657b" />
+
 
 ---
 
@@ -60,7 +70,7 @@ Le rôle **Domain Naming Master** garantit l'unicité des noms de domaines et g�
    - La fenêtre affiche `serv-01.ephec-ti-17.lab` comme détenteur actuel et indique le message : *"The current operations master is offline. The role cannot be transferred."* avec le bouton **Change...** grisé.
    - Toute création ou suppression de domaine dans la forêt est impossible tant que ce rôle est inaccessible.
 
-*(Insérer ici la capture d'écran Operations Master - Domain Naming Master offline)*
+<img width="372" height="271" alt="Capture d&#39;écran 2026-12-06 161557" src="https://github.com/user-attachments/assets/ad8701e9-ec2c-4b7a-b96d-d0f264efa939" />
 
 ---
 
@@ -85,7 +95,10 @@ Le rôle **RID Master** (*Relative ID*) attribue des blocs d'identifiants relati
    - Les 10 utilisateurs ont été créés avec succès malgré l'arrêt du *RID Master*.
    - **Analyse :** Chaque contrôleur de domaine dispose d'un pool local de RID pré-alloué. Tant que ce pool local n'est pas épuisé, la création d'objets continue normalement ; l'échec ne survient que lorsque le pool local est vide et que le *RID Master* est injoignable pour en distribuer un nouveau.
 
-*(Insérer ici la capture d'écran PowerShell Get-ADUser user-rid-01 à 10)*
+<img width="1101" height="391" alt="Capture d&#39;écran 2026-12-06 163656" src="https://github.com/user-attachments/assets/d90d120a-26ba-47ed-bde8-3168b2fe4bc9" />
+<img width="622" height="200" alt="Capture d&#39;écran 2026-12-06 165722" src="https://github.com/user-attachments/assets/1385642a-0552-4823-8f4e-57fc0b2ebacd" />
+<img width="1097" height="552" alt="Capture d&#39;écran 2026-12-06 170345" src="https://github.com/user-attachments/assets/4c34f10c-7368-4ed6-b0c1-332c965a154e" />
+<img width="1073" height="151" alt="Capture d&#39;écran 2026-12-06 171318" src="https://github.com/user-attachments/assets/52bff4bd-ce61-4026-ab8e-871a21c0e687" />
 
 ---
 
@@ -104,7 +117,9 @@ Le rôle **PDC Emulator** (*Primary Domain Controller*) centralise la synchronis
    - La commande `repadmin /replsummary` remonte l'erreur opérationnelle : `58 - serv-01.ephec-ti-17.lab` (*The specified server cannot perform the requested operation*).
    - Bien que les modifications locales puissent être enregistrées sur un autre DC, la réplication prioritaire des mots de passe et la convergence vers le détenteur du *PDC Emulator* sont interrompues tant que le serveur est hors ligne.
 
-*(Insérer ici la capture d'écran repadmin /replsummary erreur 58)*
+<img width="1097" height="552" alt="Capture d&#39;écran 2026-12-06 170345" src="https://github.com/user-attachments/assets/be0d4062-4453-4e9b-a6a0-034f49ac03fd" />
+<img width="1073" height="151" alt="Capture d&#39;écran 2026-12-06 171318" src="https://github.com/user-attachments/assets/9fd567f7-ca69-4cdd-9f32-52429cd22cbc" />
+<img width="1410" height="601" alt="Capture d&#39;écran 2026-12-06 171821" src="https://github.com/user-attachments/assets/d4f6f461-f2e5-468c-b3e2-2e384abc7338" />
 
 ---
 
@@ -123,7 +138,8 @@ Le rôle **Infrastructure Master** est chargé de mettre à jour les référence
    - Lorsque `serv-01` est en ligne, la réplication s'effectue normalement (`Last attempt was successful`).
    - Une fois `serv-01` arrêté sur Proxmox, les déplacements locaux restent fonctionnels sur `vm-03`, mais `repadmin /replsummary` signale à nouveau l'erreur `58 - serv-01.ephec-ti-17.lab`, empêchant la mise à jour inter-domaines des références d'objets tant que le détenteur du rôle est indisponible.
 
-*(Insérer ici la capture d'écran Proxmox serv-01 down + repadmin /replsummary)*
+<img width="495" height="176" alt="Capture d&#39;écran 2026-12-06 171945" src="https://github.com/user-attachments/assets/daaaff74-6d20-4458-a7b4-c96bda3d8738" />
+<img width="1410" height="601" alt="Capture d&#39;écran 2026-12-06 171821" src="https://github.com/user-attachments/assets/d860ec15-2edb-43ba-8624-856b5732af14" />
 
 ---
 
